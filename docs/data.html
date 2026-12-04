@@ -3,14 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Data reference: GEP</title>
+<meta name="description" content="Data: the BigQuery tables, the Cloud Storage files and the manifests of GEP's record of GitHub's public events, with example queries.">
+<link rel="canonical" href="https://alanhuang99.github.io/gep-archive/data.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEP: GitHub Events Preservation">
+<meta property="og:title" content="Data reference: GEP">
+<meta property="og:description" content="Data: the BigQuery tables, the Cloud Storage files and the manifests of GEP's record of GitHub's public events, with example queries.">
+<meta property="og:url" content="https://alanhuang99.github.io/gep-archive/data.html">
+<meta property="og:image" content="https://alanhuang99.github.io/gep-archive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GEP logo and a grid of every hour recorded, shaded by the number of events.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="site.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="name" href="./">GEP <span>GitHub Events Preservation</span></a>
-  <nav class="site">
+  <a class="brand" href="./"><img src="logo.svg" alt=""><b>GEP</b><span>GitHub Events Preservation</span></a>
+  <nav class="site" aria-label="Pages">
     <a href="./">Overview</a>
     <a href="data.html" aria-current="page">Data</a>
     <a href="method.html">Method</a>
@@ -146,6 +160,12 @@ manifests/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].json       the hour's manifest; its pres
 <p>A manifest records the hour's identity and provenance (<code>hour</code>, <code>version</code>, <code>supersedes</code>, <code>reason</code>, <code>sealed_at</code>, <code>gep_version</code>, <code>api_version</code>), the files written with their SHA-256 checksums, the event counts by type and by id sequence, the spread of arrival lags, per-collector statistics, the <code>status</code> with its reasons, and the completeness measurement: snapshots read per page, and per sequence the ids seen, the covered id span, the estimated events unexposed and missed, and the exposure and capture rates. Example: <a href="samples/2026-11-19-17.json">manifest of 2026-11-19, 17:00 UTC</a>.</p>
 </div></main>
 
-<footer class="site"><div class="wrap">GEP (GitHub Events Preservation). Times are UTC.</div></footer>
+<footer class="site"><div class="wrap">
+  <img src="logo.svg" alt="">
+  <div>
+    <p>GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to <!--gep:coverage_end-->3 December 2026, 23:00 UTC<!--/gep:coverage_end--> and are updated daily.</p>
+    <p>GEP is an independent research project and is not affiliated with GitHub. <a href="https://github.com/AlanHuang99/gep-archive">Source of this site</a>.</p>
+  </div>
+</div></footer>
 </body>
 </html>
