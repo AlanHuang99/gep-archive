@@ -1,0 +1,23 @@
+# GEP: GitHub Events Preservation
+
+> A continuous, hour-by-hour record of GitHub's public events feed (`GET /events`) since 26 September 2026, with a measurement of how complete each hour is. Open data: the BigQuery dataset `gep-archive.gep` (location US) and the Requester Pays bucket `gs://gep-archive`, readable by any Google account; queries and downloads are billed to the reader's own Google Cloud project. Documentation and GEP's compilation of the data are released under CC BY 4.0; the events are GitHub's public data and remain subject to GitHub's terms.
+
+Times are UTC. Each event is filed in the hour in which GEP first received it (its arrival hour). Within GEP an event is identified by (`id`, `type`); across archives that cover earlier years by (`id`, `type`, `created_at`), because GitHub restarted its event ids on 8 October 2025 in two sequences (Push, Create and Delete events; all other types). Every sealed hour has a status (`ok`, `degraded` or `partial`) and estimates of the events the feed never showed and of the events GEP did not record. The figures on the pages are recomputed every day; each page says when.
+
+## Documentation
+
+- [Overview](https://alanhuang99.github.io/gep-archive/index.md): what GEP records, how to access it, what the record shows, license and contact
+- [Data reference](https://alanhuang99.github.io/gep-archive/data.md): keys and time, the BigQuery tables and their columns, example queries, the files in Cloud Storage, event lines and manifests
+- [Collection and completeness](https://alanhuang99.github.io/gep-archive/method.md): the feed, collection, sealing, the completeness measurement, the status of an hour, measurements so far, changes in GitHub's feed
+- [Known gaps](https://alanhuang99.github.io/gep-archive/gaps.md): hours without complete data and hours with the largest estimated losses
+
+## Data
+
+- [summary.json](https://alanhuang99.github.io/gep-archive/data/summary.json): the figures on the pages, as numbers, with the time they were updated and the last hour they cover
+- [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv): one row per sealed hour: status, events by id sequence, estimated missed and unexposed events, capture rate
+- [Example manifest](https://alanhuang99.github.io/gep-archive/samples/2026-11-19-17.json): the manifest of the hour 2026-11-19, 17:00 UTC
+
+## Optional
+
+- [All pages in one file](https://alanhuang99.github.io/gep-archive/llms-full.txt): the four Markdown copies above, in reading order
+- The HTML pages are at the same addresses with `.html` in place of `.md`; the overview is the site's root

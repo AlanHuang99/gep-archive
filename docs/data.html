@@ -10,6 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="data.md" title="Markdown copy of this page">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GEP: GitHub Events Preservation">
 <meta property="og:title" content="Data reference: GEP">
@@ -32,23 +33,24 @@
     <a href="gaps.html">Known gaps</a>
   </nav>
 </div></header>
+<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T20:06Z">15 December 2026, 20:06 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="data.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
 
 <main><div class="wrap">
 <h1>Data reference</h1>
 <p>GEP publishes the same events in two forms: hourly files in Cloud Storage (<code>gs://gep-archive</code>), which are the archive of record, and tables in BigQuery (<code>gep-archive.gep</code>), loaded from those files every hour.</p>
 
-<h2>Keys and time</h2>
+<h2 id="keys-and-time">Keys and time</h2>
 <ul>
   <li><strong>Event key.</strong> GitHub restarted its event ids on 8 October 2025 in two sequences, one for Push, Create and Delete events and one for all other types, and ids of 2026 repeat ids of 2020 and 2021. Within GEP an event is identified by (<code>id</code>, <code>type</code>); across archives that cover earlier years, by (<code>id</code>, <code>type</code>, <code>created_at</code>).</li>
   <li><strong>Arrival hour.</strong> Each event is filed in the UTC hour in which GEP first received it. Push, Create and Delete events often reach the feed hours after their <code>created_at</code>; some events carry a <code>created_at</code> days or years earlier.</li>
   <li><strong>Partition date.</strong> <code>event_date</code> is the date of <code>created_at</code>, or the date of arrival when <code>created_at</code> is missing, later than the arrival, or more than 24 hours before it (<code>backdated</code> marks the last case).</li>
 </ul>
 
-<h2>BigQuery</h2>
+<h2 id="bigquery">BigQuery</h2>
 <p>All tables are in the dataset <code>gep-archive.gep</code> (location <code>US</code>). <code>events</code> and the four typed tables are partitioned by <code>event_date</code> and require a filter on it.</p>
 <p>BigQuery bills a query by the columns it reads. A dry run reports the whole <code>payload</code> column as the upper bound, while a query that reads single fields of <code>payload</code> is billed far less than that bound. The typed tables hold the fields of the most common event types as columns and are the least expensive way to read them.</p>
 
-<h3><code>events</code></h3>
+<h3 id="events"><code>events</code></h3>
 <p>One row per event received by GEP. Clustered by <code>type</code>, <code>repo_name</code>, <code>actor_login</code>.</p>
 <div class="table"><table>
   <tr><th>Column</th><th>Type</th><th>Meaning</th></tr>
@@ -69,7 +71,7 @@
   <tr><td><code>variants</code></td><td>INT64</td><td>Number of other contents GEP received for this event key, when there were any</td></tr>
 </table></div>
 
-<h3>Typed tables</h3>
+<h3 id="typed-tables">Typed tables</h3>
 <p>Each typed table holds the events of one type with these columns first: <code>event_id</code>, <code>created_at</code>, <code>event_date</code>, <code>backdated</code>, <code>archive_hour</code>, <code>repo_id</code>, <code>repo_name</code>, <code>actor_id</code>, <code>actor_login</code>, <code>org_login</code>. The remaining columns are payload fields; a field GitHub did not send is null, or an empty array for list columns.</p>
 <div class="table"><table>
   <tr><th>Table</th><th>Event type</th><th>Payload columns</th></tr>
@@ -80,7 +82,7 @@
 </table></div>
 <p class="note">Since October 2025 GitHub sends smaller payloads for pull request and push events (<a href="https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/">GitHub changelog</a>); the typed columns carry what the feed still sends.</p>
 
-<h3><code>hours</code></h3>
+<h3 id="hours"><code>hours</code></h3>
 <p>One row per sealed hour (its latest version), to join with any event table on <code>archive_hour = hour</code>.</p>
 <div class="table"><table>
   <tr><th>Column</th><th>Meaning</th></tr>
@@ -97,10 +99,10 @@
   <tr><td><code>manifest</code></td><td>The hour's full manifest as JSON</td></tr>
 </table></div>
 
-<h3><code>events_gharchive</code></h3>
+<h3 id="events-gharchive"><code>events_gharchive</code></h3>
 <p>A view of <code>events</code> with GH Archive's columns: <code>type</code>, <code>public</code>, <code>payload</code> (a JSON string), <code>repo</code>, <code>actor</code> and <code>org</code> (records), <code>created_at</code>, <code>id</code> (a string) and <code>other</code>, plus <code>event_date</code> and <code>archive_hour</code>. Queries written for that layout run against it with a new table name and a filter on <code>event_date</code>. Reading <code>payload</code> through the view reads whole payloads.</p>
 
-<h2>Example queries</h2>
+<h2 id="examples">Example queries</h2>
 <p>Events by type on one day:</p>
 <pre><code>SELECT type, COUNT(*) AS events
 FROM `gep-archive.gep.events`
@@ -140,7 +142,7 @@ WHERE e.event_date = '2026-11-18' AND h.status = 'ok'
 GROUP BY e.type
 ORDER BY events DESC;</code></pre>
 
-<h2>Files in Cloud Storage</h2>
+<h2 id="files">Files in Cloud Storage</h2>
 <p>The bucket <code>gs://gep-archive</code> uses Requester Pays; every request needs <code>--billing-project=YOUR_PROJECT</code> (gcloud) or <code>userProject</code> (API). List with a prefix or a wildcard, for example <code>'gs://gep-archive/raw/2026/11/18/*'</code>.</p>
 <pre><code>raw/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].ndjson.gz        the events of one arrival hour, one line per event
 keys/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].keys.gz         the hour's keys, sorted "id type" lines
@@ -148,7 +150,7 @@ variants/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].ndjson.gz   other contents received for k
 manifests/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].json       the hour's manifest; its presence means the hour is sealed</code></pre>
 <p>Version 1 of an hour has no suffix and is never overwritten. A correction is a new version (<code>.v2</code>, <code>.v3</code>) whose manifest gives the reason. A version that only revises the completeness measurement replaces the manifest and keeps the earlier data files, which its manifest names.</p>
 
-<h3>Event lines</h3>
+<h3 id="event-lines">Event lines</h3>
 <p>Each line wraps the event exactly as GitHub returned it in an envelope; lines are sorted by (<code>created_at</code>, <code>id</code>):</p>
 <pre><code>{"gep":{"v":1,"observed_at":"2026-09-26T07:07:40.547123Z","poller":"a","tick":41152,"req":123456,"page":1,"pos":17,"sha":"9f2c61d04a7be311","seen_by":["a","b"]},"event":{...}}</code></pre>
 <ul>
@@ -157,15 +159,16 @@ manifests/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].json       the hour's manifest; its pres
   <li><code>sha</code>: first 16 hex digits of BLAKE2b over the event with sorted keys. <code>seen_by</code>: every collector that received the event. <code>variants</code>: present when other contents were received for the same key.</li>
 </ul>
 
-<h3>Manifests</h3>
+<h3 id="manifests">Manifests</h3>
 <p>A manifest records the hour's identity and provenance (<code>hour</code>, <code>version</code>, <code>supersedes</code>, <code>reason</code>, <code>sealed_at</code>, <code>gep_version</code>, <code>api_version</code>), the files written with their SHA-256 checksums, the event counts by type and by id sequence, the spread of arrival lags, per-collector statistics, the <code>status</code> with its reasons, and the completeness measurement: snapshots read per page, and per sequence the ids seen, the covered id span, the estimated events unexposed and missed, and the exposure and capture rates. Example: <a href="samples/2026-11-19-17.json">manifest of 2026-11-19, 17:00 UTC</a>.</p>
 </div></main>
 
 <footer class="site"><div class="wrap">
   <img src="logo.svg" alt="">
   <div>
-    <p>GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to <!--gep:coverage_end-->14 December 2026, 23:00 UTC<!--/gep:coverage_end--> and are updated daily.</p>
+    <p>GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to <!--gep:coverage_end--><span class="live">14 December 2026, 23:00 UTC</span><!--/gep:coverage_end--> and are updated daily.</p>
     <p>GEP is an independent research project and is not affiliated with GitHub. <a href="https://github.com/AlanHuang99/gep-archive">Source of this site</a>.</p>
+    <p>For language models: <a href="llms.txt">llms.txt</a> lists the pages; each page is also available as Markdown, and all of them in <a href="llms-full.txt">llms-full.txt</a>.</p>
   </div>
 </div></footer>
 </body>

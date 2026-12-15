@@ -1,0 +1,394 @@
+<!-- Markdown copy of https://alanhuang99.github.io/gep-archive/ (GEP: GitHub Events Preservation); regenerated with the page's figures. -->
+
+Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+
+# GitHub's public events, recorded hour by hour
+
+GEP keeps a continuous record of GitHub's public events feed. Every hour it publishes the events it received, together with a measurement of how complete that hour is. Since 26 September 2026 it has sealed **1,909** hours holding **1,301,476,555** events, about 18 million a day.
+
+*Chart: Every hour since collection began: one column per day, one row per hour of the day (UTC), each cell shaded by its number of events on the scale below the grid. Hatched cells are hours without complete data, listed on the [known gaps](https://alanhuang99.github.io/gep-archive/gaps.html) page. Point at a cell, or select the grid and use the arrow keys, for that hour's figures; all of them are in [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv).*
+
+## Access
+
+Anyone with a Google account can read the data. GEP pays for storage. Queries, downloads and other operations are billed to the user's own Google Cloud project.
+
+### BigQuery
+
+Dataset `gep-archive.gep` in the `US` location, updated every hour:
+
+| Table | Contents |
+|---|---|
+| `events` | One row per event: the top-level fields as columns, the payload as JSON. Partitioned by day, clustered by event type, repository and actor. |
+| `pull_requests`, `pushes`, `issues`, `issue_comments` | The payload fields of these event types as typed columns. |
+| `hours` | One row per sealed hour with its status and completeness measurement. |
+| `events_gharchive` | A view of `events` in GH Archive's column layout. |
+
+```
+SELECT type, COUNT(*) AS events
+FROM `gep-archive.gep.events`
+WHERE event_date = '2026-11-18'
+GROUP BY type
+ORDER BY events DESC;
+```
+
+The event tables require a filter on `event_date`. Columns, partitioning and more examples are on the [data page](https://alanhuang99.github.io/gep-archive/data.html). Queries run in, and are billed to, the project of the user who runs them ([BigQuery pricing](https://cloud.google.com/bigquery/pricing)).
+
+### Cloud Storage
+
+Bucket `gs://gep-archive` holds the archive of record: for every hour, one compressed file of newline-delimited JSON, its manifest and its list of event keys. The bucket uses [Requester Pays](https://cloud.google.com/storage/docs/requester-pays): every request names the requester's billing project, which pays for operations, data retrieval and network transfer.
+
+```
+gcloud storage ls --billing-project=YOUR_PROJECT 'gs://gep-archive/manifests/2026/11/18/*'
+gcloud storage cp --billing-project=YOUR_PROJECT gs://gep-archive/raw/2026/11/18/2026-11-18-12.ndjson.gz .
+```
+
+The folders `raw/`, `keys/`, `variants/` and `manifests/` are readable. Files older than 30 days are kept in the Archive storage class, which adds a retrieval charge per gigabyte read.
+
+## What the record shows
+
+### A week on GitHub
+
+Mean events per hour, by day of the week and hour of the day (UTC), over every hour with complete data.
+
+### Event types
+
+Events recorded by type since 26 September 2026, with each type's share of all events.
+
+### How much of the feed GitHub shows
+
+Page 1 of GitHub's feed holds Push, Create and Delete events. In most hours GitHub publishes more of them per second than the page holds, so a share of them is never shown to any client. Events of all other types are shown almost completely. GEP estimates both shares every hour from the gaps in GitHub's event id sequences; the [method page](https://alanhuang99.github.io/gep-archive/method.html#completeness) describes how. The chart gives the estimated share of each sequence's events that the feed showed, per day.
+
+## How it is collected
+
+Two collectors on two hosts read GitHub's `GET /events` endpoint around the clock, about 42,000 requests an hour, with pooled credentials. Every hour their records are merged, deduplicated, checked and sealed. The completeness of each hour is estimated from gaps in GitHub's event id sequences. The [method page](https://alanhuang99.github.io/gep-archive/method.html) describes the feed, the collection and the measurement; the [known gaps page](https://alanhuang99.github.io/gep-archive/gaps.html) lists the hours with the largest losses.
+
+## Release status
+
+This is GEP's first release. Table and file layouts may change; changes will be listed on this site.
+
+GEP's documentation and its compilation of the data (envelopes, manifests, completeness estimates and tables) are released under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). The events themselves are GitHub's public data, served by GitHub's REST API, and remain subject to [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
+
+## Contact
+
+Questions, corrections and removal requests: [open an issue](https://github.com/AlanHuang99/gep-archive/issues). GEP is maintained by Alan (Ao) Huang, Miami Business School, University of Miami.
+
+---
+
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 14 December 2026, 23:00 UTC and are updated daily.
+
+GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
+
+For language models: [llms.txt](https://alanhuang99.github.io/gep-archive/llms.txt) lists the pages; each page is also available as Markdown, and all of them in [llms-full.txt](https://alanhuang99.github.io/gep-archive/llms-full.txt).
+
+---
+
+<!-- Markdown copy of https://alanhuang99.github.io/gep-archive/data.html (Data reference: GEP); regenerated with the page's figures. -->
+
+Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+
+# Data reference
+
+GEP publishes the same events in two forms: hourly files in Cloud Storage (`gs://gep-archive`), which are the archive of record, and tables in BigQuery (`gep-archive.gep`), loaded from those files every hour.
+
+## Keys and time
+
+- **Event key.** GitHub restarted its event ids on 8 October 2025 in two sequences, one for Push, Create and Delete events and one for all other types, and ids of 2026 repeat ids of 2020 and 2021. Within GEP an event is identified by (`id`, `type`); across archives that cover earlier years, by (`id`, `type`, `created_at`).
+- **Arrival hour.** Each event is filed in the UTC hour in which GEP first received it. Push, Create and Delete events often reach the feed hours after their `created_at`; some events carry a `created_at` days or years earlier.
+- **Partition date.** `event_date` is the date of `created_at`, or the date of arrival when `created_at` is missing, later than the arrival, or more than 24 hours before it (`backdated` marks the last case).
+
+## BigQuery
+
+All tables are in the dataset `gep-archive.gep` (location `US`). `events` and the four typed tables are partitioned by `event_date` and require a filter on it.
+
+BigQuery bills a query by the columns it reads. A dry run reports the whole `payload` column as the upper bound, while a query that reads single fields of `payload` is billed far less than that bound. The typed tables hold the fields of the most common event types as columns and are the least expensive way to read them.
+
+### `events`
+
+One row per event received by GEP. Clustered by `type`, `repo_name`, `actor_login`.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `event_id` | INT64 | GitHub event id |
+| `type` | STRING | Event type, for example `PushEvent` |
+| `created_at` | TIMESTAMP | Event time reported by GitHub |
+| `event_date` | DATE | Partition date (see above) |
+| `backdated` | BOOL | `created_at` is more than 24 hours before GEP first received the event |
+| `repo_id`, `repo_name` | INT64, STRING | Repository |
+| `actor_id`, `actor_login`, `actor_display_login` | INT64, STRING, STRING | Account that caused the event |
+| `org_id`, `org_login` | INT64, STRING | Organization, when the repository belongs to one |
+| `public` | BOOL | As sent by GitHub |
+| `payload` | JSON | Event payload as GitHub sent it; read fields with dot notation, for example `JSON_VALUE(payload.action)` |
+| `observed_at` | TIMESTAMP | When GEP first received the event |
+| `archive_hour` | TIMESTAMP | Arrival hour: the hourly file that holds the event; joins `hours.hour` |
+| `seen_by` | ARRAY<STRING> | GEP collectors that received the event |
+| `sha` | STRING | First 16 hex digits of BLAKE2b over the event with sorted keys |
+| `variants` | INT64 | Number of other contents GEP received for this event key, when there were any |
+
+### Typed tables
+
+Each typed table holds the events of one type with these columns first: `event_id`, `created_at`, `event_date`, `backdated`, `archive_hour`, `repo_id`, `repo_name`, `actor_id`, `actor_login`, `org_login`. The remaining columns are payload fields; a field GitHub did not send is null, or an empty array for list columns.
+
+| Table | Event type | Payload columns |
+|---|---|---|
+| `pull_requests` | `PullRequestEvent` | `action`, `pr_number`, `pr_id`, `base_ref`, `base_sha`, `base_repo_id`, `base_repo_name`, `head_ref`, `head_sha`, `head_repo_id`, `head_repo_name`, `label` (the label a `labeled` or `unlabeled` action names), `labels`, `assignees` |
+| `pushes` | `PushEvent` | `push_id`, `push_ref`, `push_head`, `push_before`, `repository_id` |
+| `issues` | `IssuesEvent` | `action`, `issue_number`, `issue_id`, `issue_title`, `issue_body`, `issue_state`, `issue_state_reason`, `issue_author`, `issue_author_id`, `issue_author_type`, `issue_comments`, `issue_created_at`, `issue_updated_at`, `issue_closed_at`, `issue_locked`, `issue_type`, `milestone`, `labels`, `assignees` |
+| `issue_comments` | `IssueCommentEvent` | `action`, `comment_id`, `comment_body`, `comment_created_at`, `comment_updated_at`, `comment_author`, `comment_author_id`, `comment_author_type`, `via_app` (slug of the GitHub App that posted the comment), `issue_number`, `issue_id`, `issue_title`, `issue_state`, `on_pull_request` |
+
+Since October 2025 GitHub sends smaller payloads for pull request and push events ([GitHub changelog](https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/)); the typed columns carry what the feed still sends.
+
+### `hours`
+
+One row per sealed hour (its latest version), to join with any event table on `archive_hour = hour`.
+
+| Column | Meaning |
+|---|---|
+| `hour` | Arrival hour (UTC) |
+| `version` | Version of the hour; a correction writes a new version |
+| `status` | `ok`, `degraded` (events presumed missed, or a short interruption) or `partial` (a collector's data or the whole hour missing); see the [method page](https://alanhuang99.github.io/gep-archive/method.html#status) |
+| `events`, `events_git`, `events_other` | Events recorded: all, the Push, Create and Delete sequence, and all other types |
+| `est_unexposed_git`, `est_unexposed_other` | Estimated events the feed never showed, per sequence |
+| `est_missed_git`, `est_missed_other` | Estimated events the feed showed and GEP did not record, per sequence |
+| `est_exposure_rate_git`, `est_exposure_rate_other` | Estimated share of each sequence's events that the feed showed |
+| `est_capture_rate` | Estimated share of the shown events that GEP recorded |
+| `pollers_missing`, `status_reasons` | Collectors missing at sealing, and the reasons for the status |
+| `sealed_at`, `gep_version` | When and by which version of GEP the hour was sealed |
+| `manifest` | The hour's full manifest as JSON |
+
+### `events_gharchive`
+
+A view of `events` with GH Archive's columns: `type`, `public`, `payload` (a JSON string), `repo`, `actor` and `org` (records), `created_at`, `id` (a string) and `other`, plus `event_date` and `archive_hour`. Queries written for that layout run against it with a new table name and a filter on `event_date`. Reading `payload` through the view reads whole payloads.
+
+## Example queries
+
+Events by type on one day:
+
+```
+SELECT type, COUNT(*) AS events
+FROM `gep-archive.gep.events`
+WHERE event_date = '2026-11-18'
+GROUP BY type
+ORDER BY events DESC;
+```
+
+Status and completeness of recent hours:
+
+```
+SELECT hour, status, events, est_exposure_rate_git, est_exposure_rate_other, est_capture_rate
+FROM `gep-archive.gep.hours`
+WHERE hour >= '2026-11-18'
+ORDER BY hour;
+```
+
+One payload field, read from the JSON column:
+
+```
+SELECT JSON_VALUE(payload.action) AS action, COUNT(*) AS events
+FROM `gep-archive.gep.events`
+WHERE event_date = '2026-11-18' AND type = 'IssuesEvent'
+GROUP BY action
+ORDER BY events DESC;
+```
+
+Pull request actions in one repository over a week, from a typed table:
+
+```
+SELECT action, COUNT(*) AS events
+FROM `gep-archive.gep.pull_requests`
+WHERE event_date BETWEEN '2026-11-12' AND '2026-11-18'
+  AND repo_name = 'microsoft/vscode'
+GROUP BY action
+ORDER BY events DESC;
+```
+
+A query in GH Archive's layout:
+
+```
+SELECT repo.name AS repo, COUNT(*) AS stars
+FROM `gep-archive.gep.events_gharchive`
+WHERE event_date = '2026-11-18' AND type = 'WatchEvent'
+GROUP BY repo
+ORDER BY stars DESC
+LIMIT 20;
+```
+
+Events of complete hours only, by joining `hours`:
+
+```
+SELECT e.type, COUNT(*) AS events
+FROM `gep-archive.gep.events` AS e
+JOIN `gep-archive.gep.hours` AS h ON e.archive_hour = h.hour
+WHERE e.event_date = '2026-11-18' AND h.status = 'ok'
+GROUP BY e.type
+ORDER BY events DESC;
+```
+
+## Files in Cloud Storage
+
+The bucket `gs://gep-archive` uses Requester Pays; every request needs `--billing-project=YOUR_PROJECT` (gcloud) or `userProject` (API). List with a prefix or a wildcard, for example `'gs://gep-archive/raw/2026/11/18/*'`.
+
+```
+raw/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].ndjson.gz        the events of one arrival hour, one line per event
+keys/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].keys.gz         the hour's keys, sorted "id type" lines
+variants/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].ndjson.gz   other contents received for keys that had more than one
+manifests/YYYY/MM/DD/YYYY-MM-DD-HH[.vN].json       the hour's manifest; its presence means the hour is sealed
+```
+
+Version 1 of an hour has no suffix and is never overwritten. A correction is a new version (`.v2`, `.v3`) whose manifest gives the reason. A version that only revises the completeness measurement replaces the manifest and keeps the earlier data files, which its manifest names.
+
+### Event lines
+
+Each line wraps the event exactly as GitHub returned it in an envelope; lines are sorted by (`created_at`, `id`):
+
+```
+{"gep":{"v":1,"observed_at":"2026-09-26T07:07:40.547123Z","poller":"a","tick":41152,"req":123456,"page":1,"pos":17,"sha":"9f2c61d04a7be311","seen_by":["a","b"]},"event":{...}}
+```
+
+- `event`: the event object as GitHub returned it, key order kept. Taking `.event` of each line gives one event per line.
+- `observed_at`: when the response that first contained the event was received; `poller`, `tick`, `req`, `page`, `pos`: which collector, read, page and position.
+- `sha`: first 16 hex digits of BLAKE2b over the event with sorted keys. `seen_by`: every collector that received the event. `variants`: present when other contents were received for the same key.
+
+### Manifests
+
+A manifest records the hour's identity and provenance (`hour`, `version`, `supersedes`, `reason`, `sealed_at`, `gep_version`, `api_version`), the files written with their SHA-256 checksums, the event counts by type and by id sequence, the spread of arrival lags, per-collector statistics, the `status` with its reasons, and the completeness measurement: snapshots read per page, and per sequence the ids seen, the covered id span, the estimated events unexposed and missed, and the exposure and capture rates. Example: [manifest of 2026-11-19, 17:00 UTC](https://alanhuang99.github.io/gep-archive/samples/2026-11-19-17.json).
+
+---
+
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 14 December 2026, 23:00 UTC and are updated daily.
+
+GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
+
+For language models: [llms.txt](https://alanhuang99.github.io/gep-archive/llms.txt) lists the pages; each page is also available as Markdown, and all of them in [llms-full.txt](https://alanhuang99.github.io/gep-archive/llms-full.txt).
+
+---
+
+<!-- Markdown copy of https://alanhuang99.github.io/gep-archive/method.html (Method: GEP); regenerated with the page's figures. -->
+
+Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+
+# Collection and completeness
+
+## The feed
+
+GitHub publishes public activity (pushes, pull requests, issues, comments, reviews, releases, forks, stars and other event types) through its REST endpoint `GET /events`. GEP's own measurements since 26 September 2026 show:
+
+- The endpoint returns the latest 300 public events in three pages of 100; page 4 is refused. The feed runs about 300 seconds behind real time.
+- The feed is one snapshot per second, the same for every client: reads within the same second return the same pages, so more collectors add availability, not coverage.
+- Page 1 holds Push, Create and Delete events; pages 2 and 3 hold all other types.
+- Consecutive snapshots of page 1 do not overlap. Each shows about 100 events, and in most hours GitHub publishes more Push, Create and Delete events per second than one page holds, so a share of them is never shown to any client, however often it reads. Page 1 also skips 5 to 9 percent of seconds for every client.
+- Events of the other types fit pages 2 and 3 and are shown almost completely.
+- Event ids follow the order in which GitHub publishes events, not `created_at`. Since 8 October 2025 there are two id sequences: one for Push, Create and Delete events and one for all other types.
+
+## Collection
+
+Two collectors run on two hosts, a workstation and a rented server. Each reads page 1 about four times a second and pages 2 and 3 once a second; together they send about 42,000 requests an hour. They authenticate with pooled credentials: 48 installations of eight GitHub Apps and five personal access tokens. GEP caps its own use at 50,000 requests an hour, identifies itself with the User-Agent `gep-collector/<version> (GitHub Events Preservation)`, backs off on every rate-limit response, and requests REST API version `2022-11-28`. Each collector writes every event the first time it sees it, with the time and position of that read, and a record of every request.
+
+## Sealing
+
+Five minutes after an hour ends, GEP merges the collectors' records of that hour by (`id`, `type`), keeps the first sighting of each event and notes which collectors received it, and writes the hour as one compressed file sorted by (`created_at`, `id`), with its key list and a manifest that carries SHA-256 checksums of the files. Sealing waits while a collector's data is still being transferred; data of a collector that arrives after its hour was sealed is merged into a new version of the hour. A sealed version is never overwritten.
+
+## Completeness measurement
+
+For every hour and each id sequence, GEP estimates how many events the feed never showed and how many it showed but GEP did not record. Within a sequence, each page read covers a contiguous range of ids. Over the hour, the ranges GEP read form the covered span, and every stretch of ids between covered ranges is classified by the reads that showed its two edges:
+
+- **Unexposed.** The stretch lies between two consecutive snapshots, or between snapshots the page skipped while GEP was reading it at least once a second. The feed never showed these events.
+- **Missed.** GEP's own reads had a hole of more than a second there, so a snapshot may have been served without being read. A missed stretch is charged at most one page of events per unread snapshot; the rest of it counts as unexposed.
+
+The number of events in a stretch is its length in ids times the density of recorded events per id in that sequence and hour. Each manifest reports, per sequence, the estimated events unexposed and missed and the **exposure rate**, the estimated share of the sequence's events that the feed showed; and for the hour the **capture rate**, the estimated share of the shown events that GEP recorded. The two collectors give a second check: the manifest counts the events seen by one or both and reports the Chapman estimate of the hour's total, a lower bound because both read the same feed.
+
+### Status of an hour
+
+| Status | Rule |
+|---|---|
+| partial | The hour has no events; or a collector that ran during the hour has no data for it, or had not confirmed the hour complete when it was sealed; or no collector read the feed for more than 60 seconds in total. |
+| degraded | At least one event presumed missed; or a shorter interruption (more than 10 seconds without a read); or an unfinished or truncated collector file was used. |
+| ok | None of the above. |
+
+A configured collector that did not run during the hour is listed in `pollers_missing` without lowering the status.
+
+## Measurements so far
+
+Over the 1,909 hours from 26 September 2026, 11:00 UTC, to 14 December 2026, 23:00 UTC:
+
+| Measure | Value |
+|---|---|
+| Push, Create and Delete events the feed showed, per hour | median 63.5% (10th to 90th percentile: 51.6 to 76.7%); 55.6% in the first two weeks, 71.9% in the last two; 67.4% on weekdays, 57.9% at weekends |
+| Events of other types the feed showed, per hour | median 99.76% (10th percentile: 98.93%) |
+| Shown events that GEP recorded, per hour | median 100% (10th percentile: 99.97%; 1st percentile: 99.63%) |
+| Events the feed never showed (estimate) | 407 million, 24% of the estimated total |
+| Events GEP missed (estimate) | 728,032, 0.06% of the events recorded |
+| Hours `ok`, `degraded`, `partial` | 962, 937, 10 |
+
+The [overview](https://alanhuang99.github.io/gep-archive/) charts the share of each sequence's events that the feed showed, per day.
+
+## Changes in GitHub's feed
+
+Confirmed changes to the feed and its payloads, newest first.
+
+| Date | Change | Source |
+|---|---|---|
+| 2026-09-29 | About half of page-1 answers carry a `Last-Modified` 2,500 to 2,800 seconds behind their `Date` header instead of about 300 seconds, on content also served under its own second (in some hours in October, in every hour since 27 October). Pages 2 and 3 are not affected. GEP 0.1.3 ignores these labels in its measurement; hours sealed earlier were reassessed in new manifest versions. | GEP request records |
+| 2026-03-10 | REST API version `2026-03-10` released; it removes fields that appear in event payloads (`assignee`, `merge_commit_sha`, `has_downloads`, `use_squash_pr_title_as_default`). GEP requests version `2022-11-28`. | `GET /versions`; GitHub REST API breaking changes |
+| 2025-10-08 | Event ids restarted: the single sequence ended near 55.79 billion; Push, Create and Delete events draw from one new sequence (5.07 billion on 8 October 2025) and all other types from another (3.93 billion). Ids of 2026 repeat ids of 2020 and 2021. | Event ids in GH Archive files |
+| 2025-10-07 | Smaller payloads in the Events API: most `pull_request` fields (the payload keeps `base`, `head`, `id`, `number` and `url`), the push commit list and counts, and `author_association` removed. | [GitHub changelog, 8 August 2025](https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/) |
+
+---
+
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 14 December 2026, 23:00 UTC and are updated daily.
+
+GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
+
+For language models: [llms.txt](https://alanhuang99.github.io/gep-archive/llms.txt) lists the pages; each page is also available as Markdown, and all of them in [llms-full.txt](https://alanhuang99.github.io/gep-archive/llms-full.txt).
+
+---
+
+<!-- Markdown copy of https://alanhuang99.github.io/gep-archive/gaps.html (Known gaps: GEP); regenerated with the page's figures. -->
+
+Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+
+# Known gaps
+
+Every hour's status and completeness estimates are in the `hours` table and in the hour's manifest. This page lists the hours without complete data and the hours with the largest estimated losses, from 26 September 2026, 11:00 UTC, to 14 December 2026, 23:00 UTC. Events that the feed never showed are not losses of GEP; their estimates are described on the [method page](https://alanhuang99.github.io/gep-archive/method.html#completeness).
+
+*Chart: Estimated events missed in each hour, as a share of the events the feed showed: one column per day, one row per hour of the day (UTC). Hatched cells are hours without complete data. All figures are in [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv).*
+
+## Hours without complete data
+
+| Hour (UTC) | Events recorded | Cause |
+|---|---|---|
+| 2026-09-26 11:00 | 32,914 | Collection began during this hour. |
+| 2026-11-15 08:00 | 280,737 | The host that seals the archive failed at about 08:30; the hour holds one collector's events up to then. |
+| 2026-11-15 09:00 to 16:00 (8 hours) | 0 | The sealing host was down until 18:11; the second collector's files for these hours were not merged. |
+
+## Hours with estimated losses over 1 percent
+
+From 2026-10-18 18:00 to 2026-10-19 03:00 UTC, GitHub answered pages 2 and 3 with HTTP 502 errors and delays of 5 to 9 seconds for both collectors. GEP estimates that it missed 522,434 events in these nine hours, up to 19 percent of an hour's shown events.
+
+| Hour (UTC) | Status | Events recorded | Estimated missed | Share of shown events |
+|---|---|---|---|---|
+| 2026-09-26 21:00 | degraded | 568,871 | 7,110 | 1.2% |
+| 2026-10-18 19:00 | degraded | 624,877 | 36,968 | 5.6% |
+| 2026-10-18 20:00 | degraded | 552,127 | 78,104 | 12.4% |
+| 2026-10-18 21:00 | degraded | 493,309 | 85,344 | 14.7% |
+| 2026-10-18 22:00 | degraded | 502,218 | 58,094 | 10.4% |
+| 2026-10-18 23:00 | degraded | 459,212 | 66,643 | 12.7% |
+| 2026-10-19 00:00 | degraded | 431,034 | 100,854 | 19.0% |
+| 2026-10-19 01:00 | degraded | 482,022 | 65,819 | 12.0% |
+| 2026-10-19 02:00 | degraded | 571,532 | 27,160 | 4.5% |
+| 2026-10-19 03:00 | degraded | 622,490 | 7,357 | 1.2% |
+| 2026-10-19 07:00 | degraded | 571,749 | 18,325 | 3.1% |
+| 2026-10-20 02:00 | degraded | 585,436 | 10,731 | 1.8% |
+| 2026-10-20 08:00 | degraded | 732,524 | 14,645 | 2.0% |
+| 2026-11-15 08:00 | partial | 280,737 | 9,636 | 3.3% |
+
+## All hours
+
+Across all 1,909 hours, GEP estimates that it missed 728,032 events, 0.06 percent of the events it recorded; outside the nine hours of 18 and 19 October, 205,598 events (0.02 percent). 962 hours are `ok`, 937 `degraded` and 10 `partial`. The median `degraded` hour is estimated to have missed 63 events. Each hour's estimates are in the `est_missed_git` and `est_missed_other` columns of the `hours` table.
+
+---
+
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 14 December 2026, 23:00 UTC and are updated daily.
+
+GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
+
+For language models: [llms.txt](https://alanhuang99.github.io/gep-archive/llms.txt) lists the pages; each page is also available as Markdown, and all of them in [llms-full.txt](https://alanhuang99.github.io/gep-archive/llms-full.txt).

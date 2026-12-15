@@ -23,6 +23,8 @@
   --line-git: #3a49b5;
   --line-other: #9aa0ad;
   --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+  /* live figures (recomputed daily): a pale indigo ground with a hairline below */
+  --live-bg: #e8edff; --live-line: #b1c1fc;
   --sans: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Atkinson Mono", ui-monospace, Menlo, Consolas, monospace;
   --text-width: 44rem;
@@ -46,6 +48,7 @@
     --bar: #6d83e6;
     --line-git: #8da2f3;
     --line-other: #6c7282;
+    --live-bg: #232a52; --live-line: #3a49b5;
   }
 }
 
@@ -71,6 +74,18 @@ footer.site { margin-top: 4rem; border-top: 1px solid var(--rule); color: var(--
 footer.site .wrap { display: flex; gap: 1rem; align-items: flex-start; padding-top: 1.5rem; padding-bottom: 2.5rem; }
 footer.site img { width: 22px; height: 22px; margin-top: 0.15rem; flex: none; }
 footer.site p { margin: 0 0 0.35rem; max-width: var(--text-width); }
+
+/* the stamp under the header: when the figures were updated and the hour they run to (gep site fills it) */
+.stamp { background: var(--soft); border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 0.84rem; line-height: 1.5; }
+.stamp .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.stamp p { margin: 0; }
+.stamp-when::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--s5); margin-right: 0.5em; vertical-align: 0.06em; }
+.stamp time { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* live figures: every value the daily job recomputes; text written by hand stays plain */
+.live { background: var(--live-bg); box-shadow: inset 0 -1px 0 var(--live-line); border-radius: 0.3em; padding: 0 0.2em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+td .live { padding: 0 0.15em; }
+@media (forced-colors: active) { .live { border-bottom: 1px dotted CanvasText; box-shadow: none; } }
 
 /* text */
 main { padding: 1rem 0 0; }
