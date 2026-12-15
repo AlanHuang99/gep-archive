@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/data.html (Data reference: GEP); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 21:50 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 21:52 UTC; data to 14 December 2026, 23:00 UTC
 
 # Data reference
 
