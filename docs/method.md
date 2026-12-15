@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/method.html (Method: GEP); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 21:52 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 22:56 UTC; data to 14 December 2026, 23:00 UTC
 
 # Collection and completeness
 
@@ -51,10 +51,10 @@ Over the 1,909 hours from 26 September 2026, 11:00 UTC, to 14 December 2026, 23:
 |---|---|
 | Push, Create and Delete events the feed showed, per hour | median 63.5% (10th to 90th percentile: 51.6 to 76.7%); 55.6% in the first two weeks, 71.9% in the last two; 67.4% on weekdays, 57.9% at weekends |
 | Events of other types the feed showed, per hour | median 99.76% (10th percentile: 98.93%) |
-| Shown events that GEP recorded, per hour | median 100% (10th percentile: 99.97%; 1st percentile: 99.63%) |
+| Shown events that GEP recorded, per hour | median 100% (10th percentile: 99.97%; 1st percentile: 99.72%) |
 | Events the feed never showed (estimate) | 407 million, 24% of the estimated total |
-| Events GEP missed (estimate) | 728,032, 0.06% of the events recorded |
-| Hours `ok`, `degraded`, `partial` | 962, 937, 10 |
+| Events GEP missed (estimate) | 713,699, 0.05% of the events recorded |
+| Hours `ok`, `degraded`, `partial` | 977, 922, 10 |
 
 The [overview](https://alanhuang99.github.io/gep-archive/) charts the share of each sequence's events that the feed showed, per day.
 
