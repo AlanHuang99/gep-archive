@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/ (GEP: GitHub Events Preservation); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 21:50 UTC; data to 14 December 2026, 23:00 UTC
 
 # GitHub's public events, recorded hour by hour
 
@@ -45,6 +45,8 @@ gcloud storage cp --billing-project=YOUR_PROJECT gs://gep-archive/raw/2026/11/18
 The folders `raw/`, `keys/`, `variants/` and `manifests/` are readable. Files older than 30 days are kept in the Archive storage class, which adds a retrieval charge per gigabyte read.
 
 ## What the record shows
+
+More views of every hour, with their values for download, are in [Explore the record](https://alanhuang99.github.io/gep-archive/explore/).
 
 ### A week on GitHub
 

@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/method.html (Method: GEP); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 21:50 UTC; data to 14 December 2026, 23:00 UTC
 
 # Collection and completeness
 
@@ -14,6 +14,7 @@ GitHub publishes public activity (pushes, pull requests, issues, comments, revie
 - Consecutive snapshots of page 1 do not overlap. Each shows about 100 events, and in most hours GitHub publishes more Push, Create and Delete events per second than one page holds, so a share of them is never shown to any client, however often it reads. Page 1 also skips 5 to 9 percent of seconds for every client.
 - Events of the other types fit pages 2 and 3 and are shown almost completely.
 - Event ids follow the order in which GitHub publishes events, not `created_at`. Since 8 October 2025 there are two id sequences: one for Push, Create and Delete events and one for all other types.
+- Events of the other types reach the feed about five minutes after their `created_at`. Since late October 2026 almost every Push, Create and Delete event reaches it more than an hour after its `created_at`, at a median of about a day.
 
 ## Collection
 
@@ -63,10 +64,33 @@ Confirmed changes to the feed and its payloads, newest first.
 
 | Date | Change | Source |
 |---|---|---|
+| 2026-11-24 | Issue objects in `IssuesEvent` and `IssueCommentEvent` payloads carry `type` (an object, or null) and `issue_field_values` (an array) for every issue from 23:00 UTC; before, only issues of repositories owned by organizations carried them (about 40 to 46 percent of issue objects). | GEP payload inventories; [GitHub changelog, 11 November 2026](https://github.blog/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts/) |
+| 2026-10-06 to 2026-12-01 | New keys in `performed_via_github_app.permissions`, the permissions of the GitHub App that performed the action (in the `issue`, `comment` and `issue.pinned_comment` objects of `IssuesEvent` and `IssueCommentEvent` payloads): 21 permission names first seen after 3 October, six of them in most hours since, among them `repository_creation` (from 7 October; about 300,000 events a day in December). The keys follow the permissions apps hold; 149 names seen by 15 December. | GEP payload inventories |
+| 2026-10 | Push, Create and Delete events reach the feed about a day after their `created_at`. The share arriving more than an hour late rose from 26 percent on 26 and 27 September to 50 to 77 percent a week in October and 93 to 98 percent a week from 26 October; the median delay rose from about 5 minutes to 18 to 30 hours a week. Events of the other types still arrive about 5 minutes after their `created_at`. | GEP's record: `observed_at` minus `created_at` of every event to 15 December 2026 |
+| 2026-09-30 to 2026-12-10 | Short-window answers: in 27 hours, both collectors received in the same seconds answers whose `Link` header names page 1 or 2 as the last page instead of page 3; pages 2 and 3 then answer with no events while page 1 holds about 100. An episode lasts from one second to scattered seconds over up to 30 minutes. | GEP request records |
 | 2026-09-29 | About half of page-1 answers carry a `Last-Modified` 2,500 to 2,800 seconds behind their `Date` header instead of about 300 seconds, on content also served under its own second (in some hours in October, in every hour since 27 October). Pages 2 and 3 are not affected. GEP 0.1.3 ignores these labels in its measurement; hours sealed earlier were reassessed in new manifest versions. | GEP request records |
 | 2026-03-10 | REST API version `2026-03-10` released; it removes fields that appear in event payloads (`assignee`, `merge_commit_sha`, `has_downloads`, `use_squash_pr_title_as_default`). GEP requests version `2022-11-28`. | `GET /versions`; GitHub REST API breaking changes |
 | 2025-10-08 | Event ids restarted: the single sequence ended near 55.79 billion; Push, Create and Delete events draw from one new sequence (5.07 billion on 8 October 2025) and all other types from another (3.93 billion). Ids of 2026 repeat ids of 2020 and 2021. | Event ids in GH Archive files |
 | 2025-10-07 | Smaller payloads in the Events API: most `pull_request` fields (the payload keeps `base`, `head`, `id`, `number` and `url`), the push commit list and counts, and `author_association` removed. | [GitHub changelog, 8 August 2025](https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/) |
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Arrival hour | The UTC hour in which GEP first received an event; each event is filed in it ([keys and time](https://alanhuang99.github.io/gep-archive/data.html#keys-and-time)). |
+| `backdated` | An event whose `created_at` is more than 24 hours before its arrival; its `event_date` is the arrival date ([keys and time](https://alanhuang99.github.io/gep-archive/data.html#keys-and-time)). |
+| Capture rate | The estimated share of the events the feed showed that GEP recorded, per hour ([completeness](https://alanhuang99.github.io/gep-archive/method.html#completeness)). |
+| Collector | A program that reads the feed and writes every event it sees the first time; GEP runs two, on two hosts ([collection](https://alanhuang99.github.io/gep-archive/method.html#collection)). |
+| Exposure rate | The estimated share of a sequence's events that the feed showed, per hour ([completeness](https://alanhuang99.github.io/gep-archive/method.html#completeness)). |
+| Id sequence | One of the two series of event ids since 8 October 2025: Push, Create and Delete events, and all other types ([the feed](https://alanhuang99.github.io/gep-archive/method.html#feed)). |
+| Manifest | The JSON record of a sealed hour version: its files and their checksums, counts, completeness estimates and status ([manifests](https://alanhuang99.github.io/gep-archive/data.html#manifests)). |
+| Missed | Events the feed showed that GEP did not record, estimated per sequence and hour ([completeness](https://alanhuang99.github.io/gep-archive/method.html#completeness)). |
+| Page 1, pages 2 and 3 | The pages of `GET /events`: page 1 holds Push, Create and Delete events, pages 2 and 3 all other types ([the feed](https://alanhuang99.github.io/gep-archive/method.html#feed)). |
+| Sealed hour | An hour merged from the collectors' records and written once, with its key list and manifest ([sealing](https://alanhuang99.github.io/gep-archive/method.html#sealing)). |
+| Snapshot | The feed's content in one second; every read within that second returns it ([the feed](https://alanhuang99.github.io/gep-archive/method.html#feed)). |
+| Status | `ok`, `degraded` or `partial`, by the rules of [status of an hour](https://alanhuang99.github.io/gep-archive/method.html#status). |
+| Unexposed | Events the feed never showed to any client, estimated per sequence and hour ([completeness](https://alanhuang99.github.io/gep-archive/method.html#completeness)). |
+| Version | A sealing of an hour; data that arrives late or a reassessment of the estimates makes a new version with its reason, and no version is overwritten ([sealing](https://alanhuang99.github.io/gep-archive/method.html#sealing)). |
 
 ---
 

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Explore the record: GEP</title>
+<meta name="description" content="Views of every hour in GEP's record of GitHub's public events: events by type and id sequence, completeness, arrival lag, payload fields and collection, with tables and downloads.">
+<link rel="canonical" href="https://alanhuang99.github.io/gep-archive/explore/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="explore.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEP: GitHub Events Preservation">
+<meta property="og:title" content="Explore the record: GEP">
+<meta property="og:description" content="Views of every hour in GEP's record of GitHub's public events: events by type and id sequence, completeness, arrival lag, payload fields and collection, with tables and downloads.">
+<meta property="og:url" content="https://alanhuang99.github.io/gep-archive/explore/">
+<meta property="og:image" content="https://alanhuang99.github.io/gep-archive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GEP logo and a grid of every hour recorded, shaded by the number of events.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="explore.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../logo.svg" alt=""><b>GEP</b><span>GitHub Events Preservation</span></a>
+  <nav class="site" aria-label="Pages">
+    <a href="../">Overview</a>
+    <a href="../data.html">Data</a>
+    <a href="../method.html">Method</a>
+    <a href="../gaps.html">Known gaps</a>
+    <a href="./" aria-current="page">Explore</a>
+  </nav>
+</div></header>
+<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T21:50Z">15 December 2026, 21:50 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key">Rebuilt daily from the published hours · <a href="data/hours.json">hours.json</a> · <a href="data/paths.json">paths.json</a></p></div></div>
+
+<main><div class="wrap">
+<h1>Explore the record</h1>
+<p class="lead">Views of every published hour, built from the hours' manifests and payload inventories. Every chart has a table or a download of the values it draws. Times are UTC.</p>
+<p class="note" id="load-note" aria-live="polite">Loading the data files…</p>
+<nav class="toc" aria-label="Views">
+  <a href="#hours">Hour explorer</a>
+  <a href="#sequences">The two id sequences</a>
+  <a href="#types">Event types</a>
+  <a href="#lag">Arrival lag</a>
+  <a href="#paths">Payload fields</a>
+  <a href="#collection">Collection</a>
+</nav>
+
+<section id="hours" aria-labelledby="hours-h">
+<h2 id="hours-h">Hour explorer</h2>
+<p>Every published hour: one column per UTC day, one row per hour of the day. Choose what the shading shows; point at a cell, or select the grid and use the arrow keys, for that hour's figures; select a cell (click or Enter) for its details.</p>
+<div class="controls">
+  <label>Shade by <select id="measure">
+    <option value="events">Events recorded</option>
+    <option value="git">Push, Create and Delete events</option>
+    <option value="other">Events of all other types</option>
+    <option value="type">Events of one type</option>
+    <option value="exp_git">Share of Push, Create and Delete events the feed showed</option>
+    <option value="missed">Estimated missed share of shown events</option>
+    <option value="lag_p50">Median arrival lag</option>
+    <option value="both">Share of events seen by both collectors</option>
+  </select></label>
+  <label id="type-pick" hidden>Type <select id="type"></select></label>
+</div>
+<figure class="wide chart grid-chart" id="grid-chart">
+  <div class="chart-body"><div class="axis-y axis-y-days" id="grid-y" aria-hidden="true"></div><div class="plot" id="grid-plot" tabindex="0" role="img" aria-label="Grid of every published hour"></div></div>
+  <div class="axis-x-wrap"><div class="axis-x" id="grid-x" aria-hidden="true"></div></div>
+  <div class="legend" id="grid-legend"></div>
+  <figcaption id="grid-caption"></figcaption>
+</figure>
+<div class="detail" id="detail" aria-live="polite"><p class="note">Select an hour in the grid to see its manifest's figures here.</p></div>
+<p class="downloads"><button type="button" class="dl" data-dl="hours">Download every hour's figures (CSV)</button></p>
+</section>
+
+<section id="sequences" aria-labelledby="seq-h">
+<h2 id="seq-h">The two id sequences, per day</h2>
+<p>Since 8 October 2025 GitHub numbers Push, Create and Delete events in one id sequence and all other types in another. Page 1 of the feed shows Push, Create and Delete events; pages 2 and 3 show the rest. The chart gives the mean events recorded per hour on each day, over the hours with complete data.</p>
+<figure class="wide chart lines-chart" id="seq-chart"></figure>
+</section>
+
+<section id="types" aria-labelledby="types-h">
+<h2 id="types-h">Event types over time</h2>
+<p>One small chart per event type: mean events recorded per hour on each day, over the hours with complete data. Each chart has its own scale, so the shapes compare across types and the heights do not. The change compares the first and the last seven complete days. Push, Create and Delete events share page 1 of the feed, which holds about 360,000 events an hour, so their counts follow what the feed showed rather than activity (see the two id sequences).</p>
+<div class="multiples" id="multiples"></div>
+<p class="downloads"><button type="button" class="dl" data-dl="types">Download the daily figures by type (CSV)</button></p>
+</section>
+
+<section id="lag" aria-labelledby="lag-h">
+<h2 id="lag-h">Arrival lag</h2>
+<p>How long after its <code>created_at</code> an event reached GEP: the 50th, 90th and 99th percentiles of each hour's events, as the median over the hours of each day. Most events arrive about five minutes after they happen, the delay at which the feed is served. Push, Create and Delete events arrive in late batches: in the two hours checked by sequence (2026-11-18 and 2026-12-14, 12:00 UTC), 98 to 100 percent of them arrived more than an hour after their <code>created_at</code>, with a median of 18 to 21 hours. A few events of other types carry a <code>created_at</code> days or years earlier. The scale is logarithmic.</p>
+<figure class="wide chart lines-chart" id="lag-chart"></figure>
+</section>
+
+<section id="paths" aria-labelledby="paths-h">
+<h2 id="paths-h">Payload fields over time</h2>
+<p>GEP records, for every hour and event type, which fields of the payload occur and how often (the hourly inventory). The first chart counts the distinct payload paths seen per day for one type; the second follows the share of events that carry a path, for paths whose share moved by 10 percentage points or more between complete days.</p>
+<div class="controls"><label>Type <select id="paths-type"></select></label></div>
+<figure class="wide chart lines-chart" id="paths-chart"></figure>
+<div class="controls"><label>Path <select id="shift-path"></select></label></div>
+<figure class="wide chart lines-chart" id="shift-chart"></figure>
+<h3 id="paths-new">Paths first seen after the first week</h3>
+<p class="note" id="paths-new-note"></p>
+<label class="check"><input type="checkbox" id="hide-perms" checked> Leave out permission names of GitHub Apps (<code>…performed_via_github_app.permissions.*</code>) in both tables</label>
+<div class="table scroll"><table class="dense" id="paths-new-table"></table></div>
+<h3 id="paths-gone">Paths not seen in the last seven days</h3>
+<p class="note" id="paths-gone-note"></p>
+<div class="table scroll"><table class="dense" id="paths-gone-table"></table></div>
+</section>
+
+<section id="collection" aria-labelledby="col-h">
+<h2 id="col-h">Collection</h2>
+<p>Two collectors on two hosts read the feed. The first chart gives, per day, the share of recorded events that only one of them received (the rest were received by both); the second, the requests each sent per hour, as the daily mean.</p>
+<figure class="wide chart lines-chart" id="overlap-chart"></figure>
+<figure class="wide chart lines-chart" id="requests-chart"></figure>
+</section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <img src="../logo.svg" alt="">
+  <div>
+    <p>GEP (GitHub Events Preservation). Times are UTC. The views are rebuilt every day from the manifests and payload inventories of the published hours; <a href="data/hours.json">hours.json</a> and <a href="data/paths.json">paths.json</a> hold the values they draw.</p>
+    <p>GEP is an independent research project and is not affiliated with GitHub. <a href="https://github.com/AlanHuang99/gep-archive">Source of this site</a>.</p>
+    <p>For language models: <a href="../llms.txt">llms.txt</a> lists the pages; each documentation page is also available as Markdown, and all of them in <a href="../llms-full.txt">llms-full.txt</a>.</p>
+  </div>
+</div></footer>
+</body>
+</html>

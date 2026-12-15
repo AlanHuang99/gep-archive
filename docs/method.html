@@ -31,9 +31,10 @@
     <a href="data.html">Data</a>
     <a href="method.html" aria-current="page">Method</a>
     <a href="gaps.html">Known gaps</a>
+    <a href="explore/">Explore</a>
   </nav>
 </div></header>
-<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T20:06Z">15 December 2026, 20:06 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="method.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
+<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T21:50Z">15 December 2026, 21:50 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="method.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
 
 <main><div class="wrap">
 <h1>Collection and completeness</h1>
@@ -47,6 +48,7 @@
   <li>Consecutive snapshots of page 1 do not overlap. Each shows about 100 events, and in most hours GitHub publishes more Push, Create and Delete events per second than one page holds, so a share of them is never shown to any client, however often it reads. Page 1 also skips 5 to 9 percent of seconds for every client.</li>
   <li>Events of the other types fit pages 2 and 3 and are shown almost completely.</li>
   <li>Event ids follow the order in which GitHub publishes events, not <code>created_at</code>. Since 8 October 2025 there are two id sequences: one for Push, Create and Delete events and one for all other types.</li>
+  <li>Events of the other types reach the feed about five minutes after their <code>created_at</code>. Since late October 2026 almost every Push, Create and Delete event reaches it more than an hour after its <code>created_at</code>, at a median of about a day.</li>
 </ul>
 
 <h2 id="collection">Collection</h2>
@@ -91,10 +93,33 @@
 <p>Confirmed changes to the feed and its payloads, newest first.</p>
 <div class="table"><table>
   <tr><th>Date</th><th>Change</th><th>Source</th></tr>
+  <tr><td>2026-11-24</td><td>Issue objects in <code>IssuesEvent</code> and <code>IssueCommentEvent</code> payloads carry <code>type</code> (an object, or null) and <code>issue_field_values</code> (an array) for every issue from 23:00 UTC; before, only issues of repositories owned by organizations carried them (about 40 to 46 percent of issue objects).</td><td>GEP payload inventories; <a href="https://github.blog/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts/">GitHub changelog, 11 November 2026</a></td></tr>
+  <tr><td>2026-10-06 to 2026-12-01</td><td>New keys in <code>performed_via_github_app.permissions</code>, the permissions of the GitHub App that performed the action (in the <code>issue</code>, <code>comment</code> and <code>issue.pinned_comment</code> objects of <code>IssuesEvent</code> and <code>IssueCommentEvent</code> payloads): 21 permission names first seen after 3 October, six of them in most hours since, among them <code>repository_creation</code> (from 7 October; about 300,000 events a day in December). The keys follow the permissions apps hold; 149 names seen by 15 December.</td><td>GEP payload inventories</td></tr>
+  <tr><td>2026-10</td><td>Push, Create and Delete events reach the feed about a day after their <code>created_at</code>. The share arriving more than an hour late rose from 26 percent on 26 and 27 September to 50 to 77 percent a week in October and 93 to 98 percent a week from 26 October; the median delay rose from about 5 minutes to 18 to 30 hours a week. Events of the other types still arrive about 5 minutes after their <code>created_at</code>.</td><td>GEP's record: <code>observed_at</code> minus <code>created_at</code> of every event to 15 December 2026</td></tr>
+  <tr><td>2026-09-30 to 2026-12-10</td><td>Short-window answers: in 27 hours, both collectors received in the same seconds answers whose <code>Link</code> header names page 1 or 2 as the last page instead of page 3; pages 2 and 3 then answer with no events while page 1 holds about 100. An episode lasts from one second to scattered seconds over up to 30 minutes.</td><td>GEP request records</td></tr>
   <tr><td>2026-09-29</td><td>About half of page-1 answers carry a <code>Last-Modified</code> 2,500 to 2,800 seconds behind their <code>Date</code> header instead of about 300 seconds, on content also served under its own second (in some hours in October, in every hour since 27 October). Pages 2 and 3 are not affected. GEP 0.1.3 ignores these labels in its measurement; hours sealed earlier were reassessed in new manifest versions.</td><td>GEP request records</td></tr>
   <tr><td>2026-03-10</td><td>REST API version <code>2026-03-10</code> released; it removes fields that appear in event payloads (<code>assignee</code>, <code>merge_commit_sha</code>, <code>has_downloads</code>, <code>use_squash_pr_title_as_default</code>). GEP requests version <code>2022-11-28</code>.</td><td><code>GET /versions</code>; GitHub REST API breaking changes</td></tr>
   <tr><td>2025-10-08</td><td>Event ids restarted: the single sequence ended near 55.79 billion; Push, Create and Delete events draw from one new sequence (5.07 billion on 8 October 2025) and all other types from another (3.93 billion). Ids of 2026 repeat ids of 2020 and 2021.</td><td>Event ids in GH Archive files</td></tr>
   <tr><td>2025-10-07</td><td>Smaller payloads in the Events API: most <code>pull_request</code> fields (the payload keeps <code>base</code>, <code>head</code>, <code>id</code>, <code>number</code> and <code>url</code>), the push commit list and counts, and <code>author_association</code> removed.</td><td><a href="https://github.blog/changelog/2025-08-08-upcoming-changes-to-github-events-api-payloads/">GitHub changelog, 8 August 2025</a></td></tr>
+</table></div>
+
+<h2 id="terms">Terms</h2>
+<div class="table"><table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr id="term-arrival-hour"><td>Arrival hour</td><td>The UTC hour in which GEP first received an event; each event is filed in it (<a href="data.html#keys-and-time">keys and time</a>).</td></tr>
+  <tr id="term-backdated"><td><code>backdated</code></td><td>An event whose <code>created_at</code> is more than 24 hours before its arrival; its <code>event_date</code> is the arrival date (<a href="data.html#keys-and-time">keys and time</a>).</td></tr>
+  <tr id="term-capture-rate"><td>Capture rate</td><td>The estimated share of the events the feed showed that GEP recorded, per hour (<a href="#completeness">completeness</a>).</td></tr>
+  <tr id="term-collector"><td>Collector</td><td>A program that reads the feed and writes every event it sees the first time; GEP runs two, on two hosts (<a href="#collection">collection</a>).</td></tr>
+  <tr id="term-exposure-rate"><td>Exposure rate</td><td>The estimated share of a sequence's events that the feed showed, per hour (<a href="#completeness">completeness</a>).</td></tr>
+  <tr id="term-id-sequence"><td>Id sequence</td><td>One of the two series of event ids since 8 October 2025: Push, Create and Delete events, and all other types (<a href="#feed">the feed</a>).</td></tr>
+  <tr id="term-manifest"><td>Manifest</td><td>The JSON record of a sealed hour version: its files and their checksums, counts, completeness estimates and status (<a href="data.html#manifests">manifests</a>).</td></tr>
+  <tr id="term-missed"><td>Missed</td><td>Events the feed showed that GEP did not record, estimated per sequence and hour (<a href="#completeness">completeness</a>).</td></tr>
+  <tr id="term-pages"><td>Page 1, pages 2 and 3</td><td>The pages of <code>GET /events</code>: page 1 holds Push, Create and Delete events, pages 2 and 3 all other types (<a href="#feed">the feed</a>).</td></tr>
+  <tr id="term-sealed-hour"><td>Sealed hour</td><td>An hour merged from the collectors' records and written once, with its key list and manifest (<a href="#sealing">sealing</a>).</td></tr>
+  <tr id="term-snapshot"><td>Snapshot</td><td>The feed's content in one second; every read within that second returns it (<a href="#feed">the feed</a>).</td></tr>
+  <tr id="term-status"><td>Status</td><td><code>ok</code>, <code>degraded</code> or <code>partial</code>, by the rules of <a href="#status">status of an hour</a>.</td></tr>
+  <tr id="term-unexposed"><td>Unexposed</td><td>Events the feed never showed to any client, estimated per sequence and hour (<a href="#completeness">completeness</a>).</td></tr>
+  <tr id="term-version"><td>Version</td><td>A sealing of an hour; data that arrives late or a reassessment of the estimates makes a new version with its reason, and no version is overwritten (<a href="#sealing">sealing</a>).</td></tr>
 </table></div>
 </div></main>
 

@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/gaps.html (Known gaps: GEP); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 21:50 UTC; data to 14 December 2026, 23:00 UTC
 
 # Known gaps
 

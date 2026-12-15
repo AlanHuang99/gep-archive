@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/data.html (Data reference: GEP); regenerated with the page's figures. -->
 
-Figures updated 15 December 2026, 20:06 UTC; data to 14 December 2026, 23:00 UTC
+Figures updated 15 December 2026, 21:50 UTC; data to 14 December 2026, 23:00 UTC
 
 # Data reference
 
@@ -9,8 +9,9 @@ GEP publishes the same events in two forms: hourly files in Cloud Storage (`gs:/
 ## Keys and time
 
 - **Event key.** GitHub restarted its event ids on 8 October 2025 in two sequences, one for Push, Create and Delete events and one for all other types, and ids of 2026 repeat ids of 2020 and 2021. Within GEP an event is identified by (`id`, `type`); across archives that cover earlier years, by (`id`, `type`, `created_at`).
-- **Arrival hour.** Each event is filed in the UTC hour in which GEP first received it. Push, Create and Delete events often reach the feed hours after their `created_at`; some events carry a `created_at` days or years earlier.
-- **Partition date.** `event_date` is the date of `created_at`, or the date of arrival when `created_at` is missing, later than the arrival, or more than 24 hours before it (`backdated` marks the last case).
+- **Arrival hour.** Each event is filed in the UTC hour in which GEP first received it. Since late October 2026 almost every Push, Create and Delete event reaches the feed more than an hour after its `created_at`, at a median of about a day; events of other types arrive about five minutes after theirs. Some events carry a `created_at` days or years earlier.
+- **Partition date.** `event_date` is the date of `created_at`, or the date of arrival when `created_at` is missing, later than the arrival, or more than 24 hours before it (`backdated` marks the last case). Push, Create and Delete events more than 24 hours late, 37 to 58 percent of them a week from 26 October to 15 December 2026, are therefore in the partition of their arrival date.
+- **When a day is complete.** A day's `event_date` partition holds events of that day's arrival hours and the next day's, so it is complete once the next day's last hour is published; the [`hours` table](https://alanhuang99.github.io/gep-archive/data.html#hours) lists every published hour, and hours are published about half an hour after they end. Counted by `created_at`, a day's Push, Create and Delete events keep arriving for two to three days.
 
 ## BigQuery
 

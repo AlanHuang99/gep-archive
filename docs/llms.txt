@@ -8,16 +8,19 @@ Times are UTC. Each event is filed in the hour in which GEP first received it (i
 
 - [Overview](https://alanhuang99.github.io/gep-archive/index.md): what GEP records, how to access it, what the record shows, license and contact
 - [Data reference](https://alanhuang99.github.io/gep-archive/data.md): keys and time, the BigQuery tables and their columns, example queries, the files in Cloud Storage, event lines and manifests
-- [Collection and completeness](https://alanhuang99.github.io/gep-archive/method.md): the feed, collection, sealing, the completeness measurement, the status of an hour, measurements so far, changes in GitHub's feed
+- [Collection and completeness](https://alanhuang99.github.io/gep-archive/method.md): the feed, collection, sealing, the completeness measurement, the status of an hour, measurements so far, changes in GitHub's feed, terms
 - [Known gaps](https://alanhuang99.github.io/gep-archive/gaps.md): hours without complete data and hours with the largest estimated losses
 
 ## Data
 
 - [summary.json](https://alanhuang99.github.io/gep-archive/data/summary.json): the figures on the pages, as numbers, with the time they were updated and the last hour they cover
 - [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv): one row per sealed hour: status, events by id sequence, estimated missed and unexposed events, capture rate
+- [explore/data/hours.json](https://alanhuang99.github.io/gep-archive/explore/data/hours.json): one column per measure and one entry per hour (status, events by type and id sequence, completeness estimates, arrival-lag percentiles, collection), from the manifests of the published hours
+- [explore/data/paths.json](https://alanhuang99.github.io/gep-archive/explore/data/paths.json): payload paths by event type and day, from the hourly payload inventories
 - [Example manifest](https://alanhuang99.github.io/gep-archive/samples/2026-11-19-17.json): the manifest of the hour 2026-11-19, 17:00 UTC
 
 ## Optional
 
 - [All pages in one file](https://alanhuang99.github.io/gep-archive/llms-full.txt): the four Markdown copies above, in reading order
+- [Explore the record](https://alanhuang99.github.io/gep-archive/explore/): interactive views of every hour (JavaScript); the two files under `explore/data/` hold their values
 - The HTML pages are at the same addresses with `.html` in place of `.md`; the overview is the site's root

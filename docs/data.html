@@ -31,9 +31,10 @@
     <a href="data.html" aria-current="page">Data</a>
     <a href="method.html">Method</a>
     <a href="gaps.html">Known gaps</a>
+    <a href="explore/">Explore</a>
   </nav>
 </div></header>
-<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T20:06Z">15 December 2026, 20:06 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="data.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
+<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-15T21:50Z">15 December 2026, 21:50 UTC</time>; data to <time datetime="2026-12-14T23:00Z">14 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="data.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
 
 <main><div class="wrap">
 <h1>Data reference</h1>
@@ -42,8 +43,9 @@
 <h2 id="keys-and-time">Keys and time</h2>
 <ul>
   <li><strong>Event key.</strong> GitHub restarted its event ids on 8 October 2025 in two sequences, one for Push, Create and Delete events and one for all other types, and ids of 2026 repeat ids of 2020 and 2021. Within GEP an event is identified by (<code>id</code>, <code>type</code>); across archives that cover earlier years, by (<code>id</code>, <code>type</code>, <code>created_at</code>).</li>
-  <li><strong>Arrival hour.</strong> Each event is filed in the UTC hour in which GEP first received it. Push, Create and Delete events often reach the feed hours after their <code>created_at</code>; some events carry a <code>created_at</code> days or years earlier.</li>
-  <li><strong>Partition date.</strong> <code>event_date</code> is the date of <code>created_at</code>, or the date of arrival when <code>created_at</code> is missing, later than the arrival, or more than 24 hours before it (<code>backdated</code> marks the last case).</li>
+  <li><strong>Arrival hour.</strong> Each event is filed in the UTC hour in which GEP first received it. Since late October 2026 almost every Push, Create and Delete event reaches the feed more than an hour after its <code>created_at</code>, at a median of about a day; events of other types arrive about five minutes after theirs. Some events carry a <code>created_at</code> days or years earlier.</li>
+  <li><strong>Partition date.</strong> <code>event_date</code> is the date of <code>created_at</code>, or the date of arrival when <code>created_at</code> is missing, later than the arrival, or more than 24 hours before it (<code>backdated</code> marks the last case). Push, Create and Delete events more than 24 hours late, 37 to 58 percent of them a week from 26 October to 15 December 2026, are therefore in the partition of their arrival date.</li>
+  <li id="complete-day"><strong>When a day is complete.</strong> A day's <code>event_date</code> partition holds events of that day's arrival hours and the next day's, so it is complete once the next day's last hour is published; the <a href="#hours"><code>hours</code> table</a> lists every published hour, and hours are published about half an hour after they end. Counted by <code>created_at</code>, a day's Push, Create and Delete events keep arriving for two to three days.</li>
 </ul>
 
 <h2 id="bigquery">BigQuery</h2>
