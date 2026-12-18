@@ -72,7 +72,7 @@ GEP's documentation and its compilation of the data (envelopes, manifests, compl
 
 ## Contact
 
-Questions, corrections and removal requests: [open an issue](https://github.com/AlanHuang99/gep-archive/issues). GEP is maintained by Alan (Ao) Huang, Miami Business School, University of Miami.
+Questions, corrections and removal requests: [open an issue](https://github.com/AlanHuang99/gep-archive/issues). GEP is maintained by Alan (Ao) Huang.
 
 ---
 
