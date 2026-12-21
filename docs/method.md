@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/method.html (Method: GEP); regenerated with the page's figures. -->
 
-Figures updated 20 December 2026, 06:10 UTC; data to 19 December 2026, 23:00 UTC
+Figures updated 21 December 2026, 06:10 UTC; data to 20 December 2026, 23:00 UTC
 
 # Collection and completeness
 
@@ -45,16 +45,16 @@ A configured collector that did not run during the hour is listed in `pollers_mi
 
 ## Measurements so far
 
-Over the 2,029 hours from 26 September 2026, 11:00 UTC, to 19 December 2026, 23:00 UTC:
+Over the 2,053 hours from 26 September 2026, 11:00 UTC, to 20 December 2026, 23:00 UTC:
 
 | Measure | Value |
 |---|---|
-| Push, Create and Delete events the feed showed, per hour | median 64.2% (10th to 90th percentile: 51.8 to 76.7%); 55.6% in the first two weeks, 70.6% in the last two; 68.1% on weekdays, 58.4% at weekends |
+| Push, Create and Delete events the feed showed, per hour | median 64.1% (10th to 90th percentile: 51.8 to 76.7%); 55.6% in the first two weeks, 70.6% in the last two; 68.1% on weekdays, 58.0% at weekends |
 | Events of other types the feed showed, per hour | median 99.73% (10th percentile: 98.9%) |
-| Shown events that GEP recorded, per hour | median 100% (10th percentile: 99.98%; 1st percentile: 99.73%) |
-| Events the feed never showed (estimate) | 425 million, 23% of the estimated total |
-| Events GEP missed (estimate) | 718,364, 0.05% of the events recorded |
-| Hours `ok`, `degraded`, `partial` | 1,027, 992, 10 |
+| Shown events that GEP recorded, per hour | median 100% (10th percentile: 99.98%; 1st percentile: 99.74%) |
+| Events the feed never showed (estimate) | 432 million, 23% of the estimated total |
+| Events GEP missed (estimate) | 720,536, 0.05% of the events recorded |
+| Hours `ok`, `degraded`, `partial` | 1,045, 998, 10 |
 
 The [overview](https://alanhuang99.github.io/gep-archive/) charts the share of each sequence's events that the feed showed, per day.
 
@@ -94,7 +94,7 @@ Confirmed changes to the feed and its payloads, newest first.
 
 ---
 
-GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 19 December 2026, 23:00 UTC and are updated daily.
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 20 December 2026, 23:00 UTC and are updated daily.
 
 GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
 
