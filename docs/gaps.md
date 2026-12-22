@@ -1,10 +1,10 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/gaps.html (Known gaps: GEP); regenerated with the page's figures. -->
 
-Figures updated 21 December 2026, 06:10 UTC; data to 20 December 2026, 23:00 UTC
+Figures updated 22 December 2026, 06:10 UTC; data to 21 December 2026, 23:00 UTC
 
 # Known gaps
 
-Every hour's status and completeness estimates are in the `hours` table and in the hour's manifest. This page lists the hours without complete data and the hours with the largest estimated losses, from 26 September 2026, 11:00 UTC, to 20 December 2026, 23:00 UTC. Events that the feed never showed are not losses of GEP; their estimates are described on the [method page](https://alanhuang99.github.io/gep-archive/method.html#completeness).
+Every hour's status and completeness estimates are in the `hours` table and in the hour's manifest. This page lists the hours without complete data and the hours with the largest estimated losses, from 26 September 2026, 11:00 UTC, to 21 December 2026, 23:00 UTC. Events that the feed never showed are not losses of GEP; their estimates are described on the [method page](https://alanhuang99.github.io/gep-archive/method.html#completeness).
 
 *Chart: Estimated events missed in each hour, as a share of the events the feed showed: one column per day, one row per hour of the day (UTC). Hatched cells are hours without complete data. All figures are in [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv).*
 
@@ -40,11 +40,11 @@ From 2026-10-18 18:00 to 2026-10-19 03:00 UTC, GitHub answered pages 2 and 3 wit
 
 ## All hours
 
-Across all 2,053 hours, GEP estimates that it missed 720,536 events, 0.05 percent of the events it recorded; outside the nine hours of 18 and 19 October, 200,444 events (0.01 percent). 1,045 hours are `ok`, 998 `degraded` and 10 `partial`. The median `degraded` hour is estimated to have missed 58 events. Each hour's estimates are in the `est_missed_git` and `est_missed_other` columns of the `hours` table.
+Across all 2,077 hours, GEP estimates that it missed 722,365 events, 0.05 percent of the events it recorded; outside the nine hours of 18 and 19 October, 202,273 events (0.01 percent). 1,051 hours are `ok`, 1,016 `degraded` and 10 `partial`. The median `degraded` hour is estimated to have missed 58 events. Each hour's estimates are in the `est_missed_git` and `est_missed_other` columns of the `hours` table.
 
 ---
 
-GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 20 December 2026, 23:00 UTC and are updated daily.
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 21 December 2026, 23:00 UTC and are updated daily.
 
 GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
 
