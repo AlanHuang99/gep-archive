@@ -34,7 +34,7 @@
     <a href="explore/">Explore</a>
   </nav>
 </div></header>
-<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-22T06:10Z">22 December 2026, 06:10 UTC</time>; data to <time datetime="2026-12-21T23:00Z">21 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="method.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
+<div class="stamp"><div class="wrap"><p class="stamp-when"><!--gep:stamp-->Figures updated <time datetime="2026-12-23T06:10Z">23 December 2026, 06:10 UTC</time>; data to <time datetime="2026-12-22T23:00Z">22 December 2026, 23:00 UTC</time><!--/gep:stamp--></p><p class="stamp-key"><span class="live">Shaded</span> figures are recomputed daily · <a href="method.md">Markdown</a> · <a href="data/summary.json">JSON</a></p></div></div>
 
 <main><div class="wrap">
 <h1>Collection and completeness</h1>
@@ -75,16 +75,16 @@
 <p>A configured collector that did not run during the hour is listed in <code>pollers_missing</code> without lowering the status.</p>
 
 <h2 id="measurements">Measurements so far</h2>
-<p>Over the <!--gep:n_hours--><span class="live">2,077</span><!--/gep:n_hours--> hours from 26 September 2026, 11:00 UTC, to <!--gep:coverage_end--><span class="live">21 December 2026, 23:00 UTC</span><!--/gep:coverage_end-->:</p>
+<p>Over the <!--gep:n_hours--><span class="live">2,101</span><!--/gep:n_hours--> hours from 26 September 2026, 11:00 UTC, to <!--gep:coverage_end--><span class="live">22 December 2026, 23:00 UTC</span><!--/gep:coverage_end-->:</p>
 <div class="table"><table>
   <thead><tr><th>Measure</th><th>Value</th></tr></thead>
   <tbody>
-  <tr><td>Push, Create and Delete events the feed showed, per hour</td><td>median <!--gep:git_median--><span class="live">64.0</span><!--/gep:git_median-->% (10th to 90th percentile: <!--gep:git_p10--><span class="live">51.8</span><!--/gep:git_p10--> to <!--gep:git_p90--><span class="live">76.6</span><!--/gep:git_p90-->%); <!--gep:git_first--><span class="live">55.6</span><!--/gep:git_first-->% in the first two weeks, <!--gep:git_last--><span class="live">69.9</span><!--/gep:git_last-->% in the last two; <!--gep:git_weekdays--><span class="live">68.0</span><!--/gep:git_weekdays-->% on weekdays, <!--gep:git_weekends--><span class="live">58.0</span><!--/gep:git_weekends-->% at weekends</td></tr>
-  <tr><td>Events of other types the feed showed, per hour</td><td>median <!--gep:other_median--><span class="live">99.72</span><!--/gep:other_median-->% (10th percentile: <!--gep:other_p10--><span class="live">98.87</span><!--/gep:other_p10-->%)</td></tr>
+  <tr><td>Push, Create and Delete events the feed showed, per hour</td><td>median <!--gep:git_median--><span class="live">64.1</span><!--/gep:git_median-->% (10th to 90th percentile: <!--gep:git_p10--><span class="live">51.8</span><!--/gep:git_p10--> to <!--gep:git_p90--><span class="live">76.8</span><!--/gep:git_p90-->%); <!--gep:git_first--><span class="live">55.6</span><!--/gep:git_first-->% in the first two weeks, <!--gep:git_last--><span class="live">69.5</span><!--/gep:git_last-->% in the last two; <!--gep:git_weekdays--><span class="live">68.0</span><!--/gep:git_weekdays-->% on weekdays, <!--gep:git_weekends--><span class="live">58.0</span><!--/gep:git_weekends-->% at weekends</td></tr>
+  <tr><td>Events of other types the feed showed, per hour</td><td>median <!--gep:other_median--><span class="live">99.71</span><!--/gep:other_median-->% (10th percentile: <!--gep:other_p10--><span class="live">98.82</span><!--/gep:other_p10-->%)</td></tr>
   <tr><td>Shown events that GEP recorded, per hour</td><td>median <!--gep:capture_median--><span class="live">100</span><!--/gep:capture_median-->% (10th percentile: <!--gep:capture_p10--><span class="live">99.98</span><!--/gep:capture_p10-->%; 1st percentile: <!--gep:capture_p1--><span class="live">99.74</span><!--/gep:capture_p1-->%)</td></tr>
-  <tr><td>Events the feed never showed (estimate)</td><td><!--gep:unexposed_millions--><span class="live">438</span><!--/gep:unexposed_millions--> million, <!--gep:unexposed_pct--><span class="live">23</span><!--/gep:unexposed_pct-->% of the estimated total</td></tr>
-  <tr><td>Events GEP missed (estimate)</td><td><!--gep:missed--><span class="live">722,365</span><!--/gep:missed-->, <!--gep:missed_pct--><span class="live">0.05</span><!--/gep:missed_pct-->% of the events recorded</td></tr>
-  <tr><td>Hours <code>ok</code>, <code>degraded</code>, <code>partial</code></td><td><!--gep:n_ok--><span class="live">1,051</span><!--/gep:n_ok-->, <!--gep:n_degraded--><span class="live">1,016</span><!--/gep:n_degraded-->, <!--gep:n_partial--><span class="live">10</span><!--/gep:n_partial--></td></tr>
+  <tr><td>Events the feed never showed (estimate)</td><td><!--gep:unexposed_millions--><span class="live">442</span><!--/gep:unexposed_millions--> million, <!--gep:unexposed_pct--><span class="live">23</span><!--/gep:unexposed_pct-->% of the estimated total</td></tr>
+  <tr><td>Events GEP missed (estimate)</td><td><!--gep:missed--><span class="live">723,804</span><!--/gep:missed-->, <!--gep:missed_pct--><span class="live">0.05</span><!--/gep:missed_pct-->% of the events recorded</td></tr>
+  <tr><td>Hours <code>ok</code>, <code>degraded</code>, <code>partial</code></td><td><!--gep:n_ok--><span class="live">1,054</span><!--/gep:n_ok-->, <!--gep:n_degraded--><span class="live">1,037</span><!--/gep:n_degraded-->, <!--gep:n_partial--><span class="live">10</span><!--/gep:n_partial--></td></tr>
   </tbody>
 </table></div>
 <p>The <a href="./">overview</a> charts the share of each sequence's events that the feed showed, per day.</p>
@@ -126,7 +126,7 @@
 <footer class="site"><div class="wrap">
   <img src="logo.svg" alt="">
   <div>
-    <p>GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to <!--gep:coverage_end--><span class="live">21 December 2026, 23:00 UTC</span><!--/gep:coverage_end--> and are updated daily.</p>
+    <p>GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to <!--gep:coverage_end--><span class="live">22 December 2026, 23:00 UTC</span><!--/gep:coverage_end--> and are updated daily.</p>
     <p>GEP is an independent research project and is not affiliated with GitHub. <a href="https://github.com/AlanHuang99/gep-archive">Source of this site</a>.</p>
     <p>For language models: <a href="llms.txt">llms.txt</a> lists the pages; each page is also available as Markdown, and all of them in <a href="llms-full.txt">llms-full.txt</a>.</p>
   </div>
