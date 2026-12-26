@@ -1,10 +1,10 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/ (GEP: GitHub Events Preservation); regenerated with the page's figures. -->
 
-Figures updated 25 December 2026, 06:10 UTC; data to 24 December 2026, 23:00 UTC
+Figures updated 26 December 2026, 06:10 UTC; data to 25 December 2026, 23:00 UTC
 
 # GitHub's public events, recorded hour by hour
 
-GEP keeps a continuous record of GitHub's public events feed. Every hour it publishes the events it received, together with a measurement of how complete that hour is. Since 26 September 2026 it has sealed **2,149** hours holding **1,491,443,043** events, about 19 million a day.
+GEP keeps a continuous record of GitHub's public events feed. Every hour it publishes the events it received, together with a measurement of how complete that hour is. Since 26 September 2026 it has sealed **2,173** hours holding **1,510,973,644** events, about 20 million a day.
 
 *Chart: Every hour since collection began: one column per day, one row per hour of the day (UTC), each cell shaded by its number of events on the scale below the grid. Hatched cells are hours without complete data, listed on the [known gaps](https://alanhuang99.github.io/gep-archive/gaps.html) page. Point at a cell, or select the grid and use the arrow keys, for that hour's figures; all of them are in [hours.csv](https://alanhuang99.github.io/gep-archive/data/hours.csv).*
 
@@ -76,7 +76,7 @@ Questions, corrections and removal requests: [open an issue](https://github.com/
 
 ---
 
-GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 24 December 2026, 23:00 UTC and are updated daily.
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 25 December 2026, 23:00 UTC and are updated daily.
 
 GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
 

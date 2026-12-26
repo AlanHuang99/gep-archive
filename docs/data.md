@@ -1,6 +1,6 @@
 <!-- Markdown copy of https://alanhuang99.github.io/gep-archive/data.html (Data reference: GEP); regenerated with the page's figures. -->
 
-Figures updated 25 December 2026, 06:10 UTC; data to 24 December 2026, 23:00 UTC
+Figures updated 26 December 2026, 06:10 UTC; data to 25 December 2026, 23:00 UTC
 
 # Data reference
 
@@ -171,7 +171,7 @@ A manifest records the hour's identity and provenance (`hour`, `version`, `super
 
 ---
 
-GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 24 December 2026, 23:00 UTC and are updated daily.
+GEP (GitHub Events Preservation). Times are UTC. Figures and charts cover the hours to 25 December 2026, 23:00 UTC and are updated daily.
 
 GEP is an independent research project and is not affiliated with GitHub. [Source of this site](https://github.com/AlanHuang99/gep-archive).
 
