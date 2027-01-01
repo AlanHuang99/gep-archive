@@ -1,68 +1,68 @@
 {
   "about": "Figures of the GEP documentation site, computed from the manifests of the published hours. Definitions: https://alanhuang99.github.io/gep-archive/method.html#completeness",
-  "updated_at": "2026-12-31T06:10:07Z",
+  "updated_at": "2027-01-01T06:10:09Z",
   "first_hour": "2026-09-26T11:00:00Z",
-  "last_hour": "2026-12-30T23:00:00Z",
-  "hours_sealed": 2293,
+  "last_hour": "2026-12-31T23:00:00Z",
+  "hours_sealed": 2317,
   "hours_by_status": {
-    "ok": 1101,
-    "degraded": 1182,
+    "ok": 1111,
+    "degraded": 1196,
     "partial": 10
   },
-  "events": 1611362072,
-  "daily_events_median_last_7_complete_days": 20486712,
+  "events": 1630687545,
+  "daily_events_median_last_7_complete_days": 19530601,
   "estimated_missed": {
-    "events": 742030,
-    "percent_of_recorded": 0.046,
+    "events": 743031,
+    "percent_of_recorded": 0.0456,
     "outage_2026_10_18": {
       "first_hour": "2026-10-18T18:00:00Z",
       "last_hour": "2026-10-19T02:00:00Z",
       "events": 520093,
       "max_share_of_an_hour": 0.1893
     },
-    "outside_outage_events": 221938,
-    "outside_outage_percent": 0.0138,
+    "outside_outage_events": 222938,
+    "outside_outage_percent": 0.0137,
     "median_of_degraded_hours": 64
   },
   "exposure_rate_push_create_delete": {
-    "median": 0.640681,
-    "p10": 0.521638,
-    "p90": 0.771266,
+    "median": 0.639574,
+    "p10": 0.521824,
+    "p90": 0.771,
     "first_14_days_median": 0.555557,
-    "last_14_days_median": 0.64509,
-    "weekdays_median": 0.680412,
+    "last_14_days_median": 0.63301,
+    "weekdays_median": 0.679099,
     "weekends_median": 0.58604
   },
   "exposure_rate_other_types": {
-    "median": 0.996492,
-    "p10": 0.984825
+    "median": 0.996406,
+    "p10": 0.98485
   },
   "capture_rate": {
     "median": 0.999994,
     "p10": 0.999765,
-    "p1": 0.99781
+    "p1": 0.997881
   },
   "estimated_unexposed": {
-    "events": 477457612,
-    "share_of_estimated_total": 0.2285
+    "events": 483362463,
+    "share_of_estimated_total": 0.2286
   },
   "events_by_type": {
-    "PushEvent": 666785727,
-    "PullRequestEvent": 308692518,
-    "IssueCommentEvent": 156013219,
-    "IssuesEvent": 118246092,
-    "CreateEvent": 93473022,
-    "PullRequestReviewEvent": 69728849,
-    "PullRequestReviewCommentEvent": 53997630,
-    "WatchEvent": 48825599,
-    "DeleteEvent": 44006034,
-    "ReleaseEvent": 30834900,
-    "ForkEvent": 9472746,
-    "PublicEvent": 4233685,
-    "MemberEvent": 3075835,
-    "GollumEvent": 2055093,
-    "CommitCommentEvent": 1476192,
-    "DiscussionEvent": 444931
+    "PushEvent": 673633385,
+    "PullRequestEvent": 313120679,
+    "IssueCommentEvent": 158057175,
+    "IssuesEvent": 119915516,
+    "CreateEvent": 94544045,
+    "PullRequestReviewEvent": 70608492,
+    "PullRequestReviewCommentEvent": 54662356,
+    "WatchEvent": 49327576,
+    "DeleteEvent": 44573307,
+    "ReleaseEvent": 31292000,
+    "ForkEvent": 9574303,
+    "PublicEvent": 4280573,
+    "MemberEvent": 3092409,
+    "GollumEvent": 2065963,
+    "CommitCommentEvent": 1489222,
+    "DiscussionEvent": 450544
   },
   "files": {
     "hours": "https://alanhuang99.github.io/gep-archive/data/hours.csv",
